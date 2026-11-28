@@ -217,4 +217,13 @@ namespace ET.Monetization
             return $"{PlayerPrefsPrefix}{productId}";
         }
     }
+
+    /// <summary>
+    /// ScriptableObject container for UnityIAPData allowing visual creation and inspector management.
+    /// </summary>
+    [CreateAssetMenu(fileName = "UnityIAPData", menuName = "ET/Monetization/Unity IAP Data", order = 100)]
+    public class UnityIAPDataAsset : ScriptableObject
+    {
+        public UnityIAPData data = new UnityIAPData();
+    }
 }

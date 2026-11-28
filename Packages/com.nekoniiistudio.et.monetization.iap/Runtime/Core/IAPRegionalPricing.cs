@@ -117,10 +117,36 @@ namespace ET.Monetization
                 if (excludeRegions != null && excludeRegions.Contains(e.regionCode)) continue;
 
                 var (units, nanos) = e.GetUnitsAndNanos(tag);
+                string curr = e.currency;
+
+                // Fix: Bulgaria (BG) strictly expects BGN on Google Play regionsVersion 2025/01.
+                if (string.Equals(e.regionCode, "BG", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(curr, "EUR", StringComparison.OrdinalIgnoreCase))
+                {
+                    curr = "BGN";
+                    double eurTotal = units + (nanos / 1_000_000_000.0);
+                    double bgnTotal = eurTotal * 1.95583;
+                    long bgnUnits = (long)Math.Floor(bgnTotal);
+                    long bgnNanos = (long)Math.Round((bgnTotal - bgnUnits) * 1_000_000_000.0);
+                    units = bgnUnits;
+                    nanos = bgnNanos;
+                }
+                // Fix: AR, AZ, UZ expect USD on Google Play regionsVersion 2025/01.
+                else if ((string.Equals(e.regionCode, "AR", StringComparison.OrdinalIgnoreCase) ||
+                          string.Equals(e.regionCode, "AZ", StringComparison.OrdinalIgnoreCase) ||
+                          string.Equals(e.regionCode, "UZ", StringComparison.OrdinalIgnoreCase)) &&
+                         !string.Equals(curr, "USD", StringComparison.OrdinalIgnoreCase))
+                {
+                    curr = "USD";
+                    var (usdU, usdN) = tag.ToUnitsAndNanos();
+                    units = usdU;
+                    nanos = (long)usdN;
+                }
+
                 list.Add(new GoogleRegionalPriceConfig
                 {
                     regionCode = e.regionCode,
-                    currencyCode = e.currency,
+                    currencyCode = curr,
                     units = units.ToString(CultureInfo.InvariantCulture),
                     nanos = nanos
                 });
@@ -249,12 +275,12 @@ AL,Albania,USD,20%,Inclusive,Google collects & remits,0%,70%,0.99,1.49,2.49,3.49
 DZ,Algeria,DZD,0%,Inclusive,Developer responsible,0%,50%,65,135,200,270,335,405,470,540,605,675,740,810,875
 AO,Angola,USD,0%,Inclusive,Developer responsible,0%,50%,0.49,0.99,1.49,1.99,2.49,2.99,3.49,3.99,4.49,4.99,5.49,5.99,6.49
 AG,Antigua & Barbuda,USD,0%,Inclusive,Developer responsible,0%,80%,0.99,1.49,2.49,2.99,3.99,4.99,5.49,6.49,6.99,7.99,8.99,9.49,10.49
-AR,Argentina,ARS,0%,Inclusive,Not available for auto-converted IAP / Card issuers collect,0%,45%,500,900,1400,1900,2400,2800,3300,3800,4200,4700,5200,5700,6100
+AR,Argentina,USD,0%,Inclusive,Google collects in USD,0%,45%,0.49,0.99,1.49,1.99,2.49,2.99,3.49,3.99,4.49,4.99,5.49,5.99,6.49
 AM,Armenia,USD,0%,Inclusive,Developer responsible,0%,70%,0.49,1.49,1.99,2.99,3.49,3.99,4.99,5.49,6.49,6.99,7.49,8.49,8.99
 AW,Aruba,USD,0%,Inclusive,Developer responsible,0%,100%,0.99,1.99,2.99,3.99,4.99,5.99,6.99,7.99,8.99,9.99,10.99,11.99,12.99
 AU,Australia,AUD,10%,Inclusive,Google collects & remits for foreign developers,0%,100%,1.49,2.99,4.99,6.49,7.99,9.49,10.99,12.49,14.49,15.99,17.49,18.99,20.49
 AT,Austria,EUR,20%,Inclusive,Google (Merchant of Record),0%,100%,0.99,1.99,2.99,4.49,5.49,6.49,7.49,8.49,9.49,10.99,11.99,12.99,13.99
-AZ,Azerbaijan,AZN,0%,Inclusive,Developer responsible,0%,70%,0.99,2.49,3.49,4.49,5.99,6.99,8.49,9.49,10.49,11.99,12.99,14.49,15.49
+AZ,Azerbaijan,USD,0%,Inclusive,Developer responsible,0%,70%,0.49,1.49,1.99,2.99,3.49,3.99,4.99,5.49,6.49,6.99,7.49,8.49,8.99
 BS,Bahamas,USD,0%,Inclusive,Developer responsible,0%,100%,0.99,1.99,2.99,3.99,4.99,5.99,6.99,7.99,8.99,9.99,10.99,11.99,12.99
 BH,Bahrain,USD,10%,Inclusive,Google collects & remits for foreign developers,0%,100%,0.99,1.99,3.49,4.49,5.49,6.49,7.49,8.99,9.99,10.99,11.99,12.99,14.49
 BD,Bangladesh,BDT,15%,Inclusive,Google collects & remits,0%,45%,60,120,185,245,305,365,425,490,550,610,670,730,795
@@ -268,7 +294,7 @@ BA,Bosnia & Herzegovina,USD,0%,Inclusive,Developer responsible,0%,70%,0.49,1.49,
 BW,Botswana,USD,0%,Inclusive,Developer responsible,0%,70%,0.49,1.49,1.99,2.99,3.49,3.99,4.99,5.49,6.49,6.99,7.49,8.49,8.99
 BR,Brazil,BRL,0%,Inclusive,Developer responsible,IRRF & CIDE withheld on FX payout,50%,2.49,4.90,7.99,10.49,12.99,15.49,17.90,20.99,23.49,25.99,28.49,30.90,33.99
 VG,British Virgin Islands,USD,0%,Inclusive,Developer responsible,0%,100%,0.99,1.99,2.99,3.99,4.99,5.99,6.99,7.99,8.99,9.99,10.99,11.99,12.99
-BG,Bulgaria,EUR,20%,Inclusive,Google (Merchant of Record),0%,80%,0.99,1.49,2.49,3.49,4.49,4.99,5.99,6.99,7.99,8.49,9.49,10.49,10.99
+BG,Bulgaria,BGN,20%,Inclusive,Google (Merchant of Record),0%,80%,1.99,2.99,4.99,6.99,8.99,9.99,11.99,13.99,15.99,16.99,18.99,20.99,21.99
 BF,Burkina Faso,EUR,0%,Inclusive,Developer responsible,0%,45%,0.49,0.99,1.49,1.99,2.49,2.99,3.49,3.99,4.49,4.99,5.49,5.99,6.49
 KH,Cambodia,USD,0%,Exclusive/Inclusive,Google collects 10% VAT,0%,45%,0.49,0.99,1.49,1.99,2.49,2.99,3.49,3.99,4.49,4.99,5.49,5.99,6.49
 CM,Cameroon,XAF,19.25%,Inclusive,Google collects & remits,0%,50%,350,700,1050,1400,1750,2100,2450,2800,3150,3500,3850,4200,4550
@@ -410,7 +436,7 @@ AE,United Arab Emirates,AED,5%,Inclusive,Google collects & remits for foreign de
 GB,United Kingdom,GBP,20%,Inclusive,Google (Merchant of Record),0%,100%,0.99,1.99,2.99,3.99,4.99,5.99,6.49,7.49,8.49,9.49,10.49,11.49,12.49
 US,United States,USD,0%,Exclusive,Google collects state sales tax (0%-10.25%) at checkout,No WHT if W-8BEN submitted (0%),100%,0.99,1.99,2.99,3.99,4.99,5.99,6.99,7.99,8.99,9.99,10.99,11.99,12.99
 UY,Uruguay,USD,0%,Inclusive,Developer responsible,0%,80%,0.99,1.49,2.49,2.99,3.99,4.99,5.49,6.49,6.99,7.99,8.99,9.49,10.49
-UZ,Uzbekistan,UZS,12%,Inclusive,Google collects & remits for foreign developers,0%,50%,7000,14000,21000,28000,35000,42000,49000,56000,63000,70000,78000,85000,92000
+UZ,Uzbekistan,USD,12%,Inclusive,Google collects in USD,0%,50%,0.49,0.99,1.49,1.99,2.49,2.99,3.49,3.99,4.49,4.99,5.49,5.99,6.49
 VU,Vanuatu,USD,0%,Inclusive,Developer responsible,0%,60%,0.49,0.99,1.99,2.49,2.99,3.49,3.99,4.99,5.49,5.99,6.49,6.99,7.99
 VA,Vatican City,EUR,0%,Inclusive,Developer responsible,0%,100%,0.99,1.99,2.49,3.49,4.49,5.49,6.49,6.99,7.99,8.99,9.99,10.99,11.49
 VE,Venezuela,USD,0%,Inclusive,Developer responsible,0%,50%,0.49,0.99,1.49,1.99,2.49,2.99,3.49,3.99,4.49,4.99,5.49,5.99,6.49
