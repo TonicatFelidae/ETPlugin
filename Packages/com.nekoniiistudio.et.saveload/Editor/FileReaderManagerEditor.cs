@@ -7,7 +7,7 @@ namespace ET.FileSystem.FileReader
 {
     #if UNITY_EDITOR
     [CustomEditor(typeof(FileReaderManager))]
-    public class FileReaderManagerEditor : Editor
+    public class FileReaderManagerEditor : UnityEditor.Editor
     {
         private Vector2 _scrollPosition;
         public override void OnInspectorGUI()
