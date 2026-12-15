@@ -3,7 +3,9 @@
     "rootNamespace": "",
     "references": [
         "ETSupportKit",
-        "ETSaveLoad"
+        "ETSaveLoad",
+        "ETEngine",
+        "VContainer"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
