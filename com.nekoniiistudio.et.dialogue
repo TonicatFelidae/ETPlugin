@@ -1,0 +1,80 @@
+{
+  "_id": "com.nekoniiistudio.et.dialogue",
+  "name": "com.nekoniiistudio.et.dialogue",
+  "displayName": "ET Dialogue",
+  "description": "ET Dialogue for runtime use.",
+  "dist-tags": {
+    "latest": "1.1.1"
+  },
+  "versions": {
+    "1.0.5": {
+      "name": "com.nekoniiistudio.et.dialogue",
+      "version": "1.0.5",
+      "displayName": "ET Dialogue",
+      "description": "ET Dialogue for runtime use.",
+      "unity": "2022.3",
+      "author": {
+        "name": "Nekoniii Studio"
+      },
+      "type": "library",
+      "_id": "com.nekoniiistudio.et.dialogue@1.0.5",
+      "readmeFilename": "README.md",
+      "dependencies": {},
+      "dist": {
+        "shasum": "83ef5712c9bfefa511f8965280b4b74165aacea8",
+        "integrity": "sha512-VrIYSClnjbG0STTQgiy5EHJyPi11KxzhCVeh+dcGFTcmCQNTOG6vElrliKRP20uCQG5KazCOPxVx/JSWxpZxOA==",
+        "tarball": "https://raw.githubusercontent.com/TonicatFelidae/ETPlugin/gh-pages/tarballs/com.nekoniiistudio.et.dialogue-1.0.5.tgz"
+      }
+    },
+    "1.1.0": {
+      "name": "com.nekoniiistudio.et.dialogue",
+      "version": "1.1.0",
+      "displayName": "ET Dialogue",
+      "description": "ET Dialogue for runtime use.",
+      "unity": "2022.3",
+      "author": {
+        "name": "Nekoniii Studio"
+      },
+      "type": "library",
+      "_id": "com.nekoniiistudio.et.dialogue@1.1.0",
+      "readmeFilename": "README.md",
+      "dependencies": {},
+      "dist": {
+        "shasum": "418c00be6ce47bbda1ad2c9b2ab206bbb1e8c567",
+        "integrity": "sha512-PwDmxS2S+BVVFSWP4+hJMUyRpKYXFpCAACGsdLrnIlTED6ec7mFGo8k+9wUnAUnPG3ukO3SqsRJP1YheElbznw==",
+        "tarball": "https://raw.githubusercontent.com/TonicatFelidae/ETPlugin/gh-pages/tarballs/com.nekoniiistudio.et.dialogue-1.1.0.tgz"
+      }
+    },
+    "1.1.1": {
+      "name": "com.nekoniiistudio.et.dialogue",
+      "version": "1.1.1",
+      "displayName": "ET Dialogue",
+      "description": "ET Dialogue for runtime use.",
+      "unity": "2022.3",
+      "author": {
+        "name": "Nekoniii Studio"
+      },
+      "type": "library",
+      "_id": "com.nekoniiistudio.et.dialogue@1.1.1",
+      "readmeFilename": "README.md",
+      "dependencies": {},
+      "dist": {
+        "shasum": "6baf2e5f71c9fc453f775705119693882d9fbb33",
+        "integrity": "sha512-fp3zohKHebxZ71KL1p1eI8SUthL89wt5aI92i3C4J4kmGr4bRvmwKUEXGSUIyAzQnvUwVi9vwsuofskoGSi2bQ==",
+        "tarball": "https://raw.githubusercontent.com/TonicatFelidae/ETPlugin/gh-pages/tarballs/com.nekoniiistudio.et.dialogue-1.1.1.tgz"
+      }
+    }
+  },
+  "time": {
+    "created": "2026-10-18T21:48:03.000Z",
+    "modified": "2026-12-15T06:46:42.000Z",
+    "1.0.5": "2026-11-03T03:45:52.000Z",
+    "1.1.0": "2026-12-15T06:36:43.000Z",
+    "1.1.1": "2026-12-15T06:46:42.000Z"
+  },
+  "author": {
+    "name": "Nekoniii Studio"
+  },
+  "readme": "ET support kit\n",
+  "_attachments": {}
+}

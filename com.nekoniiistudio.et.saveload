@@ -1,0 +1,60 @@
+{
+  "_id": "com.nekoniiistudio.et.saveload",
+  "name": "com.nekoniiistudio.et.saveload",
+  "displayName": "ET Saveload",
+  "description": "ET saveload.",
+  "dist-tags": {
+    "latest": "1.1.2"
+  },
+  "versions": {
+    "1.1.1": {
+      "name": "com.nekoniiistudio.et.saveload",
+      "version": "1.1.1",
+      "displayName": "ET Saveload",
+      "description": "ET saveload.",
+      "unity": "2022.3",
+      "author": {
+        "name": "Nekoniii Studio"
+      },
+      "type": "library",
+      "_id": "com.nekoniiistudio.et.saveload@1.1.1",
+      "readmeFilename": "README.md",
+      "dependencies": {},
+      "dist": {
+        "shasum": "4e1d0361abb2cca18b764fc8313a5d9181174b84",
+        "integrity": "sha512-iJGAn9C8LWXcf0aB1pAwaxIJUZbaj29/OEIICLDgte7kBbpoDzBT+8z9hFdjsh2J1NTsAMfMG12YZWOX4loVkQ==",
+        "tarball": "https://raw.githubusercontent.com/TonicatFelidae/ETPlugin/gh-pages/tarballs/com.nekoniiistudio.et.saveload-1.1.1.tgz"
+      }
+    },
+    "1.1.2": {
+      "name": "com.nekoniiistudio.et.saveload",
+      "version": "1.1.2",
+      "displayName": "ET Saveload",
+      "description": "ET saveload.",
+      "unity": "2022.3",
+      "author": {
+        "name": "Nekoniii Studio"
+      },
+      "type": "library",
+      "_id": "com.nekoniiistudio.et.saveload@1.1.2",
+      "readmeFilename": "README.md",
+      "dependencies": {},
+      "dist": {
+        "shasum": "bf2a5793087e230cb427ae122ab4e8ed7dca4380",
+        "integrity": "sha512-0a+a3nLW6vHX8kghI1ctZOmEGUaroFaAUVMhm0DwVYBdT9bZ58cbb9cwpoOWZVKHfMfQQ34XEL+/IVb8hOdc9g==",
+        "tarball": "https://raw.githubusercontent.com/TonicatFelidae/ETPlugin/gh-pages/tarballs/com.nekoniiistudio.et.saveload-1.1.2.tgz"
+      }
+    }
+  },
+  "time": {
+    "created": "2026-10-18T21:48:03.000Z",
+    "modified": "2026-12-15T06:46:42.000Z",
+    "1.1.1": "2026-12-15T06:41:52.000Z",
+    "1.1.2": "2026-12-15T06:46:42.000Z"
+  },
+  "author": {
+    "name": "Nekoniii Studio"
+  },
+  "readme": "ET save load\n\n",
+  "_attachments": {}
+}
