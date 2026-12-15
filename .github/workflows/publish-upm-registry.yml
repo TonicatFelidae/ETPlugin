@@ -43,6 +43,8 @@ jobs:
             --existing-dir _existing_gh_pages
 
       - name: Deploy to gh-pages branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd _dist_registry
           git init
