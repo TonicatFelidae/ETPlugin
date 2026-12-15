@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using ET.FileSystem;
 using ET.FileSystem.FileReader;
+using ET.SupportKit.Collection;
 
 namespace ET.Module.Dialogue
 {
